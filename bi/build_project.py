@@ -152,7 +152,9 @@ def build_report(root, data, measures):
     def cards(page, *names):
         for index, name in enumerate(names):
             visual(pages / page, f"card{index}", "card", (32 + index * 406, 132, 380, 128),
-                   {"Values": [metric(name)]})
+                   {"Values": [metric(name)]}, objects={"labels": [{"properties": {
+                       "labelDisplayUnits": literal("1D"),
+                   }}]})
 
     def bar(page, category, value, title, bounds=(32, 132, 1216, 488)):
         visual(pages / page, "bar", "clusteredBarChart", bounds,

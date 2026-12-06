@@ -2,7 +2,7 @@
 
 Purchase-to-pay process intelligence from the BPI Challenge 2019 event log. ProcessGuard preserves source event order, applies item-level review rules, and compares review queues under a fixed capacity.
 
-[Interactive dashboard](https://gustavmachine.github.io/ProcessGuard/) · [Verification report](reports/F07/VERIFICATION.md) · [Excel control workbook](excel/ProcessGuard_Control.xlsx) · [Power BI project](bi/ProcessGuard.pbip) · [Aggregate CSV tables](bi/data/)
+[Interactive dashboard](https://gustavmachine.github.io/ProcessGuard/) · [Verification report](reports/F07/VERIFICATION.md) · [Excel control workbook](excel/ProcessGuard_Control.xlsx) · [Power BI report (PBIX)](bi/ProcessGuard.pbix) · [Power BI project (PBIP)](bi/ProcessGuard.pbip) · [Aggregate CSV tables](bi/data/)
 
 ## Findings
 

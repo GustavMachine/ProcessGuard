@@ -9,10 +9,11 @@ The checks below use the official BPI Challenge 2019 download. The [preliminary 
 | F02 | 11,973 variants and 498 distinct directly-follows transitions. Variant counts sum to 251,734. Transition counts sum to 1,344,189. The log contains 233,463 adjacent timestamp ties and 132,748 repeated event-attribute signatures, retained in staging. |
 | F03 | Every item reconciles to its case evidence and one disposition. The four raw categories match the published challenge analysis. All 172,342 exact-value candidate pairs remain unverified. |
 | F04 | 88,025 eligible items reconcile to the rule profiles. An independent grouped-score calculation agrees with all 12 sensitivity scenarios. Each policy selects 100 cases and leaves 87,925 pending at the base capacity. |
-| F05 | The public payload matches F00 and F02–F04 aggregates and contains no case IDs, selection positions or event-position evidence. Edge checks cover all eight sections, four source counts, search, the capacity control and a 390 px viewport. |
+| F05 | The public payload matches F00 and F02–F04 aggregates and contains no case IDs, selection positions or event-position evidence. Anonymous Edge checks covered all eight sections, four source counts, search, the capacity control and a 390 px viewport. The downloaded JavaScript payload matched the local export SHA-256. |
 | F06 CSV and Excel | Five release CSVs match the local exports byte for byte. The original three-sheet control workbook was populated and recalculated. All five original formulas and their saved values were verified, including a change-and-restore check. |
-| F06 Power BI | The programmatic six-page PBIP opened in Power BI Desktop. Power BI MCP refreshed the five import tables. DAX reconciled the disposition, category and eligible deltas to zero, the category counts and filter isolation, and all three policy rows. |
+| F06 Power BI | The programmatic six-page PBIP opened in Power BI Desktop. Power BI MCP refreshed five import tables and maintained measure descriptions. All six pages rendered. The standalone PBIX was saved, reopened and checked with 60 DAX values covering headline metrics, three zero deltas, policy rows, category filter isolation and review profiles. |
 | Fixture regression | The 45-test Python suite passed on Windows under pytest and unittest. The Windows staging publication remains exclusive. |
+| F07 public release | The GitHub repository and Pages dashboard were both accessible anonymously. [Repository](https://github.com/GustavMachine/ProcessGuard) · [Dashboard](https://gustavmachine.github.io/ProcessGuard/) · [Fixture CI](https://github.com/GustavMachine/ProcessGuard/actions/workflows/f00.yml) |
 
 ## Observed results
 

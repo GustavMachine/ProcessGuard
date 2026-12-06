@@ -1,6 +1,6 @@
 # ProcessGuard Power BI
 
-Open [ProcessGuard.pbip](ProcessGuard.pbip) in Power BI Desktop and select **Refresh** to load the embedded, portable aggregate snapshot. The six report pages cover the overview, item categories, rule occurrences, review profiles, policy comparison and data quality.
+Open [ProcessGuard.pbix](ProcessGuard.pbix) in Power BI Desktop to view the populated report. For source-controlled editing, open [ProcessGuard.pbip](ProcessGuard.pbip) and select **Refresh** to load the embedded aggregate snapshot. The six report pages cover the overview, item categories, rule occurrences, review profiles, policy comparison and data quality.
 
 The semantic model keeps five aggregate tables disconnected because they have different grains. Policy measures require a single policy in their filter context. The model embeds the published CSV contents using the existing Power Query definitions. [CSV tables and manifest](data/)
 

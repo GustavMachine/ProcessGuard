@@ -12,6 +12,7 @@ on:
       - 'optimize.py'
       - 'dashboard.py'
       - 'export_bi.py'
+      - 'bi/build_project.py'
       - '.github/workflows/f00.yml'
 permissions:
   contents: read
