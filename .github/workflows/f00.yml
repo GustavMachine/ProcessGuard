@@ -1,0 +1,43 @@
+name: F00 data audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'audit_f00.py'
+      - 'download.py'
+      - 'tests/**'
+      - 'warehouse.py'
+      - 'process_metrics.py'
+      - 'compliance.py'
+      - 'optimize.py'
+      - 'dashboard.py'
+      - 'export_bi.py'
+      - '.github/workflows/f00.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    if: github.event_name == 'workflow_dispatch'
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python download.py
+      - run: python audit_f00.py data/raw/log_IEEE.xes.gz
+      - run: python warehouse.py data/raw/log_IEEE.xes.gz data/processed/staging.db
+      - run: python process_metrics.py data/processed/staging.db reports/F02/diagnostics.json
+      - run: python compliance.py data/processed/staging.db reports/F03
+      - run: python optimize.py reports/F03/cases.jsonl reports/F04/policies.json
+      # Derived reports remain local to the runner until redistribution rights are verified.

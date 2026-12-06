@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "matrix",
+  "position": {
+    "x": 32,
+    "y": 132,
+    "width": 1216,
+    "height": 488,
+    "z": 13232,
+    "tabOrder": 13232
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profiles"
+                    }
+                  },
+                  "Property": "review_rules"
+                }
+              },
+              "queryRef": "profiles.review_rules",
+              "nativeQueryRef": "Review rules",
+              "active": true,
+              "displayName": "Review rules"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profiles"
+                    }
+                  },
+                  "Property": "uncertain_rules"
+                }
+              },
+              "queryRef": "profiles.uncertain_rules",
+              "nativeQueryRef": "Uncertainty rules",
+              "active": true,
+              "displayName": "Uncertainty rules"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "profiles"
+                    }
+                  },
+                  "Property": "Profile Cases"
+                }
+              },
+              "queryRef": "profiles.Profile Cases",
+              "nativeQueryRef": "Profile Cases",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eligible items by rule profile'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

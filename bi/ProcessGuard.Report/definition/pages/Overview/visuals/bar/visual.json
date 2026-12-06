@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "bar",
+  "position": {
+    "x": 32,
+    "y": 276,
+    "width": 1216,
+    "height": 344,
+    "z": 27632,
+    "tabOrder": 27632
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary"
+                    }
+                  },
+                  "Property": "metric"
+                }
+              },
+              "queryRef": "summary.metric",
+              "nativeQueryRef": "Disposition",
+              "active": true,
+              "displayName": "Disposition"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "summary"
+                    }
+                  },
+                  "Property": "Disposition Cases"
+                }
+              },
+              "queryRef": "summary.Disposition Cases",
+              "nativeQueryRef": "Disposition Cases",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Item dispositions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "unapproved",
+  "source_sha256": "43edc7abe7b53c75f53f91b6720ba20878de8a3216b5202ae22a0442b92e9c9a",
+  "tables": {
+    "summary": 6,
+    "rules": 8,
+    "categories": 4,
+    "profiles": 7,
+    "policies": 3
+  }
+}

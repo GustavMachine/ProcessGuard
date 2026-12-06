@@ -1,0 +1,309 @@
+{
+  "name": "ProcessGuard",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "summary",
+        "columns": [
+          {
+            "name": "metric",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "dataType": "string"
+          },
+          {
+            "name": "value",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"metric,value#(lf)cases,251734#(lf)events,1595923#(lf)review,679#(lf)indeterminate,87346#(lf)no_flag_observed,163709#(lf)capacity,100#(lf)\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"metric\", type text}, {\"value\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Disposition Cases",
+            "expression": "CALCULATE(SUM('summary'[value]), KEEPFILTERS('summary'[metric] IN {\"review\", \"indeterminate\", \"no_flag_observed\"}))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed Cases",
+            "expression": "CALCULATE(SUM('summary'[value]), 'summary'[metric] = \"cases\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed Events",
+            "expression": "CALCULATE(SUM('summary'[value]), 'summary'[metric] = \"events\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Review Cases",
+            "expression": "CALCULATE(SUM('summary'[value]), 'summary'[metric] = \"review\")",
+            "formatString": "#,0",
+            "description": "Purchase-order items with at least one review signal. This count supports triage."
+          },
+          {
+            "name": "Indeterminate Cases",
+            "expression": "CALCULATE(SUM('summary'[value]), 'summary'[metric] = \"indeterminate\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "No Flag Observed",
+            "expression": "CALCULATE(SUM('summary'[value]), 'summary'[metric] = \"no_flag_observed\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Review Share",
+            "expression": "DIVIDE([Review Cases], [Observed Cases])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Disposition Delta",
+            "expression": "[Observed Cases] - [Review Cases] - [Indeterminate Cases] - [No Flag Observed]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Eligible Delta",
+            "expression": "[Review Cases] + [Indeterminate Cases] - CALCULATE([Eligible Cases], REMOVEFILTERS('profiles'))",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "categories",
+        "columns": [
+          {
+            "name": "category",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "dataType": "string"
+          },
+          {
+            "name": "cases",
+            "sourceColumn": "cases",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "categories",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"category,cases#(lf)after,15182#(lf)before,221010#(lf)consignment,14498#(lf)two,1044#(lf)\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"category\", type text}, {\"cases\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Category Cases",
+            "expression": "SUM('categories'[cases])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Category Delta",
+            "expression": "[Observed Cases] - CALCULATE(SUM('categories'[cases]), REMOVEFILTERS('categories'))",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "rules",
+        "columns": [
+          {
+            "name": "rule",
+            "sourceColumn": "rule",
+            "summarizeBy": "none",
+            "dataType": "string"
+          },
+          {
+            "name": "occurrences",
+            "sourceColumn": "occurrences",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "rules",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"rule,occurrences#(lf)ADJUSTMENTS_REQUIRE_REVIEW,43988#(lf)AMBIGUOUS_EQUAL_VALUES,5374#(lf)AMOUNT_UNUSABLE,1020#(lf)Clear Invoice_TIED_WITH_Record Invoice Receipt,1#(lf)Clear Invoice_WITHOUT_PRIOR_Record Goods Receipt,703#(lf)Clear Invoice_WITHOUT_PRIOR_Record Invoice Receipt,410#(lf)NO_EXACT_VALUE_CANDIDATE,1553#(lf)NO_OBSERVED_CLEARANCE,53559#(lf)\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"rule\", type text}, {\"occurrences\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Rule Occurrences",
+            "expression": "SUM('rules'[occurrences])",
+            "formatString": "#,0",
+            "description": "Rule hits across purchase-order items. A single item can contribute several occurrences."
+          }
+        ]
+      },
+      {
+        "name": "profiles",
+        "columns": [
+          {
+            "name": "review_rules",
+            "sourceColumn": "review_rules",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "uncertain_rules",
+            "sourceColumn": "uncertain_rules",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "cases",
+            "sourceColumn": "cases",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "profiles",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"review_rules,uncertain_rules,cases#(lf)0,1,70017#(lf)0,2,17239#(lf)0,3,90#(lf)1,0,22#(lf)1,1,272#(lf)1,2,1#(lf)2,1,384#(lf)\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"review_rules\", Int64.Type}, {\"uncertain_rules\", Int64.Type}, {\"cases\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Profile Cases",
+            "expression": "[Eligible Cases]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Eligible Cases",
+            "expression": "SUM('profiles'[cases])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "policies",
+        "columns": [
+          {
+            "name": "policy",
+            "sourceColumn": "policy",
+            "summarizeBy": "none",
+            "dataType": "string"
+          },
+          {
+            "name": "selected",
+            "sourceColumn": "selected",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "pending",
+            "sourceColumn": "pending",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "assumed_utility",
+            "sourceColumn": "assumed_utility",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "review_cases",
+            "sourceColumn": "review_cases",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          },
+          {
+            "name": "uncertain_cases",
+            "sourceColumn": "uncertain_cases",
+            "summarizeBy": "none",
+            "dataType": "int64"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "policies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Text.ToBinary(\"policy,selected,pending,assumed_utility,review_cases,uncertain_cases#(lf)review_first,100,87925,901,100,0#(lf)source_order,100,87925,109,0,100#(lf)weighted_optimal,100,87925,1100,100,0#(lf)\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"policy\", type text}, {\"selected\", Int64.Type}, {\"pending\", Int64.Type}, {\"assumed_utility\", Int64.Type}, {\"review_cases\", Int64.Type}, {\"uncertain_cases\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Selected Cases",
+            "expression": "IF(HASONEVALUE('policies'[policy]), SUM('policies'[selected]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Pending Cases",
+            "expression": "IF(HASONEVALUE('policies'[policy]), SUM('policies'[pending]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Assumed Utility",
+            "expression": "IF(HASONEVALUE('policies'[policy]), SUM('policies'[assumed_utility]))",
+            "formatString": "#,0",
+            "description": "Weighted score under the review simulator assumptions. Evaluated for one policy at a time."
+          }
+        ]
+      }
+    ]
+  }
+}

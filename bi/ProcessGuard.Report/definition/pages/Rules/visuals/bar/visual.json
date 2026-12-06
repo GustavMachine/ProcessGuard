@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "bar",
+  "position": {
+    "x": 32,
+    "y": 132,
+    "width": 1216,
+    "height": 488,
+    "z": 13232,
+    "tabOrder": 13232
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "rules.rule",
+              "nativeQueryRef": "Rule",
+              "active": true,
+              "displayName": "Rule"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "Rule Occurrences"
+                }
+              },
+              "queryRef": "rules.Rule Occurrences",
+              "nativeQueryRef": "Rule Occurrences",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Review and uncertainty rule occurrences'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

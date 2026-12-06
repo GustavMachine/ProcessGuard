@@ -1,0 +1,15 @@
+// Base definitions. The PBIP generator adds a single-policy filter-context guard to the three policy measures.
+Observed Cases = CALCULATE(SUM('summary'[value]), 'summary'[metric] = "cases")
+Observed Events = CALCULATE(SUM('summary'[value]), 'summary'[metric] = "events")
+Review Cases = CALCULATE(SUM('summary'[value]), 'summary'[metric] = "review")
+Indeterminate Cases = CALCULATE(SUM('summary'[value]), 'summary'[metric] = "indeterminate")
+No Flag Observed = CALCULATE(SUM('summary'[value]), 'summary'[metric] = "no_flag_observed")
+Review Share = DIVIDE([Review Cases], [Observed Cases])
+Eligible Cases = SUM('profiles'[cases])
+Rule Occurrences = SUM('rules'[occurrences])
+Disposition Delta = [Observed Cases] - [Review Cases] - [Indeterminate Cases] - [No Flag Observed]
+Category Delta = [Observed Cases] - CALCULATE(SUM('categories'[cases]), REMOVEFILTERS('categories'))
+Eligible Delta = [Review Cases] + [Indeterminate Cases] - CALCULATE([Eligible Cases], REMOVEFILTERS('profiles'))
+Selected Cases = SUM('policies'[selected])
+Pending Cases = SUM('policies'[pending])
+Assumed Utility = SUM('policies'[assumed_utility])

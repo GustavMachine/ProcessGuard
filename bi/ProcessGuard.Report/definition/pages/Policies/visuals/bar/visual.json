@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "bar",
+  "position": {
+    "x": 32,
+    "y": 132,
+    "width": 1216,
+    "height": 270,
+    "z": 13232,
+    "tabOrder": 13232
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "policy"
+                }
+              },
+              "queryRef": "policies.policy",
+              "nativeQueryRef": "Policy",
+              "active": true,
+              "displayName": "Policy"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "Assumed Utility"
+                }
+              },
+              "queryRef": "policies.Assumed Utility",
+              "nativeQueryRef": "Assumed Utility",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Assumed utility by policy'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

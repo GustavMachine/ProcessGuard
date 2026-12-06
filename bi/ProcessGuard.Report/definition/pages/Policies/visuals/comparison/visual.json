@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "comparison",
+  "position": {
+    "x": 32,
+    "y": 422,
+    "width": 1216,
+    "height": 190,
+    "z": 42232,
+    "tabOrder": 42232
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "policy"
+                }
+              },
+              "queryRef": "policies.policy",
+              "nativeQueryRef": "Policy",
+              "active": true,
+              "displayName": "Policy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "Selected Cases"
+                }
+              },
+              "queryRef": "policies.Selected Cases",
+              "nativeQueryRef": "Selected Cases",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "Pending Cases"
+                }
+              },
+              "queryRef": "policies.Pending Cases",
+              "nativeQueryRef": "Pending Cases",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "policies"
+                    }
+                  },
+                  "Property": "Assumed Utility"
+                }
+              },
+              "queryRef": "policies.Assumed Utility",
+              "nativeQueryRef": "Assumed Utility",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selected and pending items'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

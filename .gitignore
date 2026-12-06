@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+data/raw/*
+*.part
+
+data/processed/
+reports/F00/*.json
+reports/F02/*.json
+reports/F03/
+reports/F04/
+docs/local-data.js
+**/.pbi/

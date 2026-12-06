@@ -1,0 +1,14 @@
+............................................/mnt/data/processguard-v07/warehouse.py:16: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4d9b54a890>
+  return next((c.get('value') for c in element if c.get('key')==key),None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/processguard-v07/warehouse.py:16: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4d9b54aa70>
+  return next((c.get('value') for c in element if c.get('key')==key),None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/processguard-v07/warehouse.py:16: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4d9b54a6b0>
+  return next((c.get('value') for c in element if c.get('key')==key),None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 45 tests in 0.107s
+
+OK
