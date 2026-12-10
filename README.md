@@ -1,4 +1,22 @@
-# ProcessGuard V0.7
+# Análisis de compras, facturación y mejora de procesos
+
+Este proyecto explora cómo revisar grandes volúmenes de registros de compras y facturación para detectar casos que merecen una revisión adicional. Utilicé el registro real BPI Challenge 2019 y preparé controles, reportes y una comparación de estrategias de revisión.
+
+**[Ver demostración interactiva](https://gustavmachine.github.io/ProcessGuard/)** · [English / original technical documentation](README.en.md)
+
+## Resultados y alcance
+
+El análisis abarca 251.734 partidas de compra y 1.595.923 eventos. Se identificaron 679 partidas con señales de revisión; estas señales no prueban errores ni fraude. La conciliación financiera completa sigue pendiente.
+
+## Herramientas utilizadas
+
+Python, SQLite, Excel, Power BI.
+
+## Documentación técnica
+
+A continuación se conserva la documentación original, con sus instrucciones, resultados y limitaciones.
+
+## ProcessGuard V0.7
 
 Purchase-to-pay process intelligence from the BPI Challenge 2019 event log. ProcessGuard preserves source event order, applies item-level review rules, and compares review queues under a fixed capacity.
 
